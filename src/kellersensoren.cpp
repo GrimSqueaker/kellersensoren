@@ -211,6 +211,7 @@ int main(int, char* argv[])
                 float humidity = convertIntFracToDouble(data.humidity_integer, data.humidity_fraction);
                 float temperature = convertIntFracToDouble(data.temperature_integer, data.temperature_fraction);
 
+                // print raw data
                 std::time_t update_time = std::time(nullptr);
                 std::tm *localtime = std::localtime(&update_time);
                 std::string update_time_string = 
@@ -227,6 +228,12 @@ int main(int, char* argv[])
                               << "Raw Humidity = " << humidity << "%   "
                               << "\n";
 
+                // plausibility check
+                if ((humidity < 10.0 || humidity >= 100.0) || (temperature < 0.0 || temperature > 50.0)) {
+                    continue;
+                }
+                
+                // median of last values to get rid of read problems
                 humidity = updateHistoryAndReturnMedian(room.humidity_history, humidity);
                 temperature = updateHistoryAndReturnMedian(room.temperature_history, temperature);
 
