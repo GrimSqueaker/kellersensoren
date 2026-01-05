@@ -1,5 +1,6 @@
 [requires]
-argh/1.2.1@adishavit/stable
+argh/1.3.2
 
 [generators]
-cmake
+CMakeDeps
+CMakeToolchain

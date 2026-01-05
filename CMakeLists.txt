@@ -1,4 +1,4 @@
-cmake_minimum_required (VERSION 3.7.2)
+cmake_minimum_required (VERSION 3.15)
 
 project (Kellersensoren)
 
@@ -17,7 +17,6 @@ set(CMAKE_C_FLAGS_RELEASE "-O2 --fast-math")
 set(CMAKE_CXX_FLAGS "${CMAKE_C_FLAGS}")
 set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE}")
 
-include(${CMAKE_BINARY_DIR}/conanbuildinfo.cmake)
-conan_basic_setup()
+find_package(argh REQUIRED)
 
-add_subdirectory (src)
+add_subdirectory(src)
